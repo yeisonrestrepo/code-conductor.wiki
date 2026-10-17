@@ -49,11 +49,18 @@ Markdown handoffs consume context tokens. A spec summary, a plan status, and a l
 
 ## Bands and Gates
 
-```
-boundary → define → build → verify → ship
-   │          │        │        │       │
-   └──────────┴────────┴────────┴───────┘
-boundary_routed → define_approved → build_executed → verify_pass → ship_released
+Each band ends at a gate, and a role claims its gate with one `SNAP_HANDBACK` line. Gates marked *human* need your approval.
+
+```mermaid
+flowchart LR
+  b["<b>boundary</b>"] -- "boundary_routed" --> d["<b>define</b><br/>spec + plan"]
+  d -- "define_approved<br/><i>(human)</i>" --> bu["<b>build</b><br/>code per task"]
+  bu -- "build_executed" --> v["<b>verify</b><br/>audit + qa"]
+  v -- "verify_pass" --> s["<b>ship</b><br/>release"]
+  s -- "ship_released<br/><i>(human)</i>" --> done(("done"))
+
+  classDef band fill:#438dd5,stroke:#2e6295,color:#fff
+  class b,d,bu,v,s band
 ```
 
 ## Validation

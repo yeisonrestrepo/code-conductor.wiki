@@ -4,13 +4,28 @@ code-conductor uses a two-tier memory system: shared project memory (committed t
 
 ## Memory Files
 
-```
-~/.claude/memory/
-  personal.md      ← local only, never committed
-  verbosity.md     ← MIN/INFO/VERBOSE level
+```mermaid
+flowchart LR
+  dev["<b>Developer</b><br/><i>[Person]</i>"]
+  team["<b>Team</b><br/><i>[Person]</i>"]
 
-<project>/.claude/memory/
-  project.md       ← in git, shared with the team
+  subgraph machine["Your machine — never committed"]
+    gp[("<b>~/.claude/memory/</b><br/>personal.md — cross-project preferences<br/>verbosity.md — MIN / INFO / VERBOSE")]
+  end
+  subgraph repo["Git repository — shared"]
+    pm[("<b>&lt;project&gt;/.claude/memory/</b><br/>project.md — decisions, conventions,<br/>debt, workarounds")]
+  end
+
+  dev -- "Personal preferences" --> gp
+  dev -- "/cc-checkpoint" --> pm
+  team -- "git pull / review" --> pm
+
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef store fill:#438dd5,stroke:#2e6295,color:#fff
+  class dev,team person
+  class gp,pm store
+  style machine fill:none,stroke:#8a8a8a,stroke-dasharray:5 5
+  style repo fill:none,stroke:#1168bd,stroke-dasharray:5 5
 ```
 
 ## What goes where
@@ -25,10 +40,17 @@ code-conductor uses a two-tier memory system: shared project memory (committed t
 
 The `memory-first` skill enforces this order before any file read:
 
-```
-1. Check project.md + personal.md  →  answer found? STOP
-2. Grep / Glob                      →  answer found? STOP
-3. Targeted read (offset + limit)   →  max 150 lines
+```mermaid
+flowchart LR
+  q(["Question"]) --> m{"1 · project.md +<br/>personal.md"}
+  m -- "answered" --> stop(["Stop"])
+  m -- "not found" --> g{"2 · Grep / Glob"}
+  g -- "answered" --> stop
+  g -- "not found" --> r["3 · Targeted read<br/>offset + limit, max 150 lines"]
+  r --> stop
+
+  classDef step fill:#85bbf0,stroke:#5d82a8,color:#000
+  class m,g,r step
 ```
 
 This is the single biggest token saver: most questions about conventions, decisions, and architecture are answered by memory without reading any source file.
