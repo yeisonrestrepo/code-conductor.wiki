@@ -60,3 +60,11 @@ Earlier releases described this as installed from GitHub for frontend stacks. No
 ## Skill Files
 
 Each skill lives in `skills/<name>/SKILL.md` with its full ruleset and activation conditions.
+
+| Skill | Description |
+|---|---|
+| `agent-delegation` | Rules for when and how to spawn sub-agents: Explore for 3+ file reads, parallel agents for independent tasks, summaries only — raw output never enters main context |
+| `code-simplifier` | Always-active simplicity rules: no speculative abstractions, one job per function, max 30 lines, flat over nested with early returns, descriptive names, comments explain why |
+| `critical-review` | 4-phase adversarial review protocol: pre-flight analysis, adversarial execution check, self-correction loop, and [VALIDATION] report |
+| `memory-first` | Lookup chain enforced before any file read or search: project and global memory, grep/glob, targeted read — stop at the first step that answers |
+| `verbosity` | Response verbosity protocol: reads the level from ~/.claude/memory/verbosity.md and applies the MIN, INFO or VERBOSE output rules to every reply |

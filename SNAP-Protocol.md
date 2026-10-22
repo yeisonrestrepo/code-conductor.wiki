@@ -42,25 +42,20 @@ Markdown handoffs consume context tokens. A spec summary, a plan status, and a l
 ## Array Caps
 
 | Field | Max entries | Max chars per entry |
-|-------|------------|-------------------|
-| `ops.f` (files) | 20 | 300 |
-| `ops.n` (notes) | 10 | 500 |
-| `mem.d` (decisions) | 10 | 500 |
+|---|---|---|
+| `ops.n` | 3 | 200 |
+| `ops.f` | 20 | 300 |
+| `mem.d` | 10 | 300 |
+| `mem.x` | 5 | 200 |
+| `ops.scope` | 20 | 300 |
 
 ## Bands and Gates
 
-Each band ends at a gate, and a role claims its gate with one `SNAP_HANDBACK` line. Gates marked *human* need your approval.
-
-```mermaid
-flowchart LR
-  b["<b>boundary</b>"] -- "boundary_routed" --> d["<b>define</b><br/>spec + plan"]
-  d -- "define_approved<br/><i>(human)</i>" --> bu["<b>build</b><br/>code per task"]
-  bu -- "build_executed" --> v["<b>verify</b><br/>audit + qa"]
-  v -- "verify_pass" --> s["<b>ship</b><br/>release"]
-  s -- "ship_released<br/><i>(human)</i>" --> done(("done"))
-
-  classDef band fill:#438dd5,stroke:#2e6295,color:#fff
-  class b,d,bu,v,s band
+```
+boundary → define → build → verify → ship
+   │          │        │        │       │
+   └──────────┴────────┴────────┴───────┘
+boundary_routed → define_approved → build_executed → verify_pass → ship_released
 ```
 
 ## Validation
