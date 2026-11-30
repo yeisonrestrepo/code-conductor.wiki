@@ -40,6 +40,7 @@ The tool mask each agent declares:
 
 | Agent | Tools |
 |---|---|
+| `analyst.md` | Read, Grep, Glob, Write, Edit |
 | `audit.md` | Read, Grep, Glob |
 | `code.md` | Read, Grep, Glob, Write, Edit, Bash |
 | `define-review.md` | Read, Grep, Glob |
@@ -51,6 +52,7 @@ The tool mask each agent declares:
 | `security.md` | Read, Grep, Glob, Bash |
 | `spec.md` | Read, Grep, Glob, Write, Edit |
 | `test-writer.md` | Read, Grep, Glob, Write, Edit, Bash |
+| `ux.md` | Read, Grep, Glob |
 
 ## The Hand-back
 
