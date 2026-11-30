@@ -45,6 +45,7 @@ The tool mask each agent declares:
 | `define-review.md` | Read, Grep, Glob |
 | `docs.md` | Read, Grep, Glob, Edit |
 | `plan.md` | Read, Grep, Glob, Write, Edit |
+| `proxy.md` | Read, Grep, Glob |
 | `qa.md` | Read, Grep, Glob, Bash |
 | `release.md` | Read, Grep, Glob, Edit |
 | `security.md` | Read, Grep, Glob, Bash |
